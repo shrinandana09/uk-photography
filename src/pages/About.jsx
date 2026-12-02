@@ -14,9 +14,10 @@ import {
   Video,
 } from 'lucide-react';
 import Button from '../components/Button';
+import InstagramIcon from '../components/InstagramIcon';
 import PhotoFrame from '../components/PhotoFrame';
 import Reveal from '../components/Reveal';
-import { GALLERY_CATEGORIES } from '../data/galleryData';
+import { BRAND_ASSETS, GALLERY_CATEGORIES, STUDIO_CONTACT } from '../data/galleryData';
 
 const PHILOSOPHY_BLOCKS = [
   {
@@ -53,10 +54,8 @@ const CULTURAL_OCCASION_SLUGS = [
   'wedding',
   'engagement',
   'marriage',
-  'annaprashana',
   'brahmopadesha',
   'baby-shower',
-  'naming-ceremony',
   'housewarming',
   'birthday',
   'reception',
@@ -197,54 +196,98 @@ export default function About() {
         </div>
       </section>
 
-      {/* Section 2 – Studio Introduction */}
+      {/* Section 2 – About UK Photography & Founder Profile */}
       <section className="section-band-ivory section-shell border-b border-[var(--color-border-light)]">
-        <div className="container-studio grid-editorial items-center">
-          <Reveal className="lg:col-span-6">
-            <PhotoFrame
-              variant="editorial"
-              width={1400}
-              height={934}
-              src="/images/wedding/DSC_5537.JPG"
-              imgClassName="object-[50%_20%]"
-              alt="South Indian wedding couple in traditional attire and jasmine garlands by UK Photography"
-            />
-          </Reveal>
+        <div className="container-studio">
+          <div className="grid-editorial items-center">
+            <Reveal className="lg:col-span-6">
+              <PhotoFrame
+                variant="editorial"
+                width={BRAND_ASSETS.founderWidth}
+                height={BRAND_ASSETS.founderHeight}
+                src={BRAND_ASSETS.founderPhoto}
+                imgClassName="object-[50%_58%]"
+                alt={BRAND_ASSETS.founderAlt}
+              />
+            </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-6">
-            <div className="section-header mb-0">
-              <span className="eyebrow">Studio Identity</span>
-              <h2 className="section-heading">Rooted in South Indian Traditions.</h2>
-              <div className="section-rule" aria-hidden="true" />
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <div className="section-header mb-0">
+                <span className="eyebrow">Mangalore Studio</span>
+                <h2 className="section-heading">About UK Photography</h2>
+                <div className="section-rule" aria-hidden="true" />
+              </div>
+
+              <div className="mt-5 space-y-4 text-base leading-relaxed text-[#101010]/90">
+                <p>
+                  Based in the heart of Mangalore, UK Photography is dedicated to turning your most
+                  meaningful moments into timeless visual stories.
+                </p>
+                <p>
+                  Founded and led by{' '}
+                  <strong className="font-semibold text-[#101010]">Udaneshwara Bhat</strong>, we
+                  bring a blend of artistic vision, technical precision, and local cultural warmth to
+                  every frame we capture.
+                </p>
+                <p className="text-[#5c5750]">
+                  Whether it is the vibrant traditions of a coastal wedding, the quiet emotion of an
+                  engagement ceremony, a lively community gathering, or a timeless personal portrait,
+                  our goal is simple: to preserve genuine emotions as they naturally unfold.
+                </p>
+                <p className="text-[#5c5750]">
+                  At UK Photography, we believe great photography isn&apos;t just about posing—it&apos;s
+                  about storytelling. From candid smiles to grand celebrations, we are honored to be
+                  a part of your special milestones across Mangalore and beyond.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Founder Profile */}
+          <Reveal delay={0.12}>
+            <div className="mt-12 rounded-sm border border-[var(--color-border-gold)] bg-[#fbf8f2] p-6 sm:p-8 lg:mt-16 lg:p-10">
+              <div className="grid items-center gap-8 md:grid-cols-12">
+                <div className="md:col-span-4 lg:col-span-3">
+                  <div className="overflow-hidden rounded-sm border border-[var(--color-border-gold)] bg-[#101010]">
+                    <img
+                      src={BRAND_ASSETS.founderPhoto}
+                      alt={BRAND_ASSETS.founderAlt}
+                      width={BRAND_ASSETS.founderWidth}
+                      height={BRAND_ASSETS.founderHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/5] w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div className="md:col-span-8 lg:col-span-9">
+                  <span className="eyebrow">Founder Profile</span>
+                  <h3 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-semibold text-[#101010] sm:text-4xl">
+                    {BRAND_ASSETS.founderName}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-semibold tracking-[0.14em] text-[#651D32] uppercase">
+                    {BRAND_ASSETS.founderRole}
+                  </p>
+                  <div className="section-rule mt-4" aria-hidden="true" />
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#5c5750]">
+                    Leading UK Photography in Mangalore with a focus on authentic storytelling,
+                    respect for local cultural traditions, and genuine human emotion.
+                  </p>
+                  <div className="mt-6">
+                    <a
+                      href={STUDIO_CONTACT.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-sm border border-[var(--color-border-gold)] bg-[#F7F3EB] px-4 py-2.5 text-sm font-medium text-[#101010] transition-colors duration-200 hover:border-[#651D32] hover:text-[#651D32]"
+                    >
+                      <InstagramIcon size={16} className="text-[#651D32]" aria-hidden="true" />
+                      <span>{STUDIO_CONTACT.instagramHandle}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="body-lead mt-5 text-[#101010]/90">
-              UK Photography is a South Indian traditional photography and videography studio
-              dedicated to documenting weddings, Vedic ceremonies, and milestone family
-              celebrations.
-            </p>
-            <p className="body-muted mt-4">
-              Our visual storytelling centres on authentic cultural traditions, sacred rituals,
-              classical silk attire, and the warmth of family gatherings—preserving meaningful
-              memories with timeless restraint.
-            </p>
-
-            <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[var(--color-border-light)] pt-5 text-sm text-[#101010] sm:grid-cols-2">
-              {[
-                'Cultural traditions',
-                'Sacred rituals',
-                'Traditional attire',
-                'Family celebrations',
-                'Meaningful memories',
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <span
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-[#651D32]"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </Reveal>
         </div>
       </section>
@@ -333,7 +376,7 @@ export default function About() {
             ))}
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3">
             {familyOccasions.map((category, index) => (
               <Reveal key={category.id} delay={Math.min(index * 0.04, 0.24)}>
                 <article className="group flex h-full flex-col rounded-sm border border-[var(--color-border-light)] bg-[#fbf8f2] p-4 transition-colors duration-200 hover:border-[#C6A15B]">

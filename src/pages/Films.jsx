@@ -330,9 +330,8 @@ export default function Films() {
                 <div className="section-rule" aria-hidden="true" />
                 <p className="body-muted max-w-2xl">
                   Currently featuring verified Brahmopadesha ceremony highlights from UK
-                  Photography’s archive. Additional ceremony reels (Annaprashana, Seemantham,
-                  Naming Ceremony, and Housewarming) will be added only as verified videos are
-                  supplied.
+                  Photography’s archive. Additional ceremony reels (Seemantham and Housewarming)
+                  will be added only as verified videos are supplied.
                 </p>
               </div>
             </Reveal>

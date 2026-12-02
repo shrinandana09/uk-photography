@@ -5,11 +5,20 @@
  * All photograph paths below correspond to genuine original UK Photography files
  * retrieved from https://sites.google.com/view/uk-photography/home and its linked
  * Google Drive galleries, stored locally inside `public/images/<slug>/`.
- *
- * Categories whose linked Drive folder could not be retrieved (Annaprashana &
- * Naming Ceremony — HTTP 404 on Google Drive) intentionally keep `coverImage: null`
- * and `images: []` so neutral PhotoFrame placeholders are shown.
  */
+
+export const BRAND_ASSETS = {
+  logo: '/images/brand/uk-photography-logo.png',
+  logoAlt: 'UK Photography & Videography official logo',
+  logoWidth: 10800,
+  logoHeight: 5400,
+  founderPhoto: '/images/brand/udaneshwara-bhat.jpg',
+  founderAlt: 'Udaneshwara Bhat, Founder & Photographer at UK Photography',
+  founderWidth: 720,
+  founderHeight: 892,
+  founderName: 'Udaneshwara Bhat',
+  founderRole: 'Founder & Photographer',
+};
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -27,6 +36,8 @@ export const STUDIO_CONTACT = {
   phoneDisplay: '9449253984',
   phoneHref: 'tel:+919449253984',
   whatsappUrl: 'https://wa.me/919449253984',
+  instagramHandle: '@udaneshwara_k',
+  instagramUrl: 'https://www.instagram.com/udaneshwara_k/',
   mapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     'Besant Complex, M.G. Road, Mangalore 575003, Karnataka, India'
   )}`,
@@ -260,17 +271,6 @@ export const GALLERY_CATEGORIES = [
     ],
   },
   {
-    id: 'annaprashana',
-    name: 'Annaprashana',
-    slug: 'annaprashana',
-    folder: '/images/annaprashana',
-    description:
-      'Cherished first-feeding ceremony photographs capturing tender family traditions and blessings for the child.',
-    coverImage: null,
-    coverAlt: 'Annaprashana Ceremony — UK Photography archive placeholder',
-    images: [],
-  },
-  {
     id: 'brahmopadesha',
     name: 'Brahmopadesha',
     slug: 'brahmopadesha',
@@ -401,17 +401,6 @@ export const GALLERY_CATEGORIES = [
         height: 560,
       },
     ],
-  },
-  {
-    id: 'naming-ceremony',
-    name: 'Naming Ceremony',
-    slug: 'naming-ceremony',
-    folder: '/images/naming-ceremony',
-    description:
-      'Intimate Namakarana and cradle ceremony storytelling preserving every loving gesture and detail.',
-    coverImage: null,
-    coverAlt: 'Namakarana (Naming Ceremony) — UK Photography archive placeholder',
-    images: [],
   },
   {
     id: 'housewarming',

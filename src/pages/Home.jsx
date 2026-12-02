@@ -11,9 +11,10 @@ import {
   Video,
 } from 'lucide-react';
 import Button from '../components/Button';
+import InstagramIcon from '../components/InstagramIcon';
 import PhotoFrame from '../components/PhotoFrame';
 import Reveal from '../components/Reveal';
-import { GALLERY_CATEGORIES } from '../data/galleryData';
+import { BRAND_ASSETS, GALLERY_CATEGORIES, STUDIO_CONTACT } from '../data/galleryData';
 
 const STUDIO_SERVICES = [
   {
@@ -97,7 +98,7 @@ const WHY_CHOOSE_PILLARS = [
     number: '04',
     title: 'Family Celebrations & Cultural Ceremonies',
     description:
-      'Beyond weddings, we preserve milestone family occasions including Annaprashana, Brahmopadesha, Seemantham, Namakarana, and Gruhapravesha.',
+      'Beyond weddings, we preserve milestone family occasions including Brahmopadesha, Seemantham, Birthday celebrations, and Gruhapravesha.',
   },
 ];
 
@@ -145,15 +146,21 @@ function CategoryCard({ category, index }) {
 }
 
 export default function Home() {
-  const leadCategories = GALLERY_CATEGORIES.slice(0, 2);
-  const remainingCategories = GALLERY_CATEGORIES.slice(2);
-
   return (
     <>
       {/* 1. Hero Section */}
       <section className="section-band-dark section-shell">
         <div className="container-studio grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal immediate className="lg:col-span-7">
+            <img
+              src={BRAND_ASSETS.logo}
+              alt={BRAND_ASSETS.logoAlt}
+              width={BRAND_ASSETS.logoWidth}
+              height={BRAND_ASSETS.logoHeight}
+              loading="eager"
+              fetchPriority="high"
+              className="mb-5 h-20 w-auto max-w-full object-contain sm:h-24"
+            />
             <span className="eyebrow-gold">
               <span className="inline-block h-[1px] w-6 bg-[#C6A15B]" aria-hidden="true" />
               South Indian Traditions
@@ -211,14 +218,48 @@ export default function Home() {
               <div className="section-rule" aria-hidden="true" />
             </div>
             <p className="body-lead mt-5 text-[#101010]/90">
-              At UK Photography, we approach every celebration as a living family heirloom—honouring
-              the sanctity of South Indian rituals, traditional attire, and heartfelt togetherness.
+              Based in the heart of Mangalore, UK Photography approaches every celebration as a
+              living family heirloom—honouring the sanctity of coastal and South Indian rituals,
+              traditional attire, and heartfelt togetherness.
             </p>
             <p className="body-muted mt-4">
-              From early-morning Muhurtham blessings and temple ceremonies to intimate home
-              rituals, our work balances classical composure with natural, unhurried storytelling.
+              From early-morning Muhurtham blessings and temple ceremonies to intimate family
+              gatherings, our work balances classical composure with natural storytelling.
             </p>
-            <div className="mt-8">
+
+            {/* Founder Introduction Card */}
+            <div className="mt-6 flex items-center gap-4 rounded-sm border border-[var(--color-border-gold)] bg-[#fbf8f2] p-4">
+              <div className="w-20 shrink-0 overflow-hidden rounded-sm border border-[var(--color-border-gold)] bg-[#efe8da] aspect-[4/5]">
+                <img
+                  src={BRAND_ASSETS.founderPhoto}
+                  alt={BRAND_ASSETS.founderAlt}
+                  width={BRAND_ASSETS.founderWidth}
+                  height={BRAND_ASSETS.founderHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-[family-name:var(--font-heading)] text-xl font-semibold text-[#101010]">
+                  {BRAND_ASSETS.founderName}
+                </p>
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#651D32] uppercase">
+                  {BRAND_ASSETS.founderRole}
+                </p>
+                <a
+                  href={STUDIO_CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#5c5750] transition-colors hover:text-[#651D32]"
+                >
+                  <InstagramIcon size={13} aria-hidden="true" />
+                  <span>{STUDIO_CONTACT.instagramHandle}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-7">
               <Button to="/about" variant="secondary" surface="light">
                 About Us
               </Button>
@@ -242,15 +283,8 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Editorial 2-column flagship row + 3-column grid for balanced 11-category layout */}
-          <div className="grid-cards-2">
-            {leadCategories.map((category, index) => (
-              <CategoryCard key={category.id} category={category} index={index} />
-            ))}
-          </div>
-
-          <div className="grid-cards-3 mt-6 lg:mt-8">
-            {remainingCategories.map((category, index) => (
+          <div className="grid-cards-3">
+            {GALLERY_CATEGORIES.map((category, index) => (
               <CategoryCard key={category.id} category={category} index={index} />
             ))}
           </div>

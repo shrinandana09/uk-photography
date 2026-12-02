@@ -1,12 +1,9 @@
 /**
  * UK Photography — SEO Metadata Configuration
  *
- * DOMAIN CONFIGURATION (Phase 12):
- * Leave `SITE_URL` as an empty string until the live production domain is configured.
- * When `SITE_URL` is set (e.g. 'https://yourdomain.com'), `PageSeo` automatically
- * emits canonical `<link rel="canonical">` and `og:url` metadata.
+ * Production URL configured for Hostinger deployment.
  */
-export const SITE_URL = '';
+export const SITE_URL = 'https://fitting-lightslategray-bat-49.hostingersite.com';
 
 export const SITE_NAME = 'UK Photography';
 

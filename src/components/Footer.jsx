@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone } from 'lucide-react';
-import { NAV_LINKS, STUDIO_CONTACT } from '../data/galleryData';
+import InstagramIcon from './InstagramIcon';
+import { BRAND_ASSETS, NAV_LINKS, STUDIO_CONTACT } from '../data/galleryData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -11,15 +12,24 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <Link
-              to="/"
-              className="inline-block font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-[0.2em] text-[#F7F3EB] transition-colors hover:text-[#C6A15B]"
-            >
-              UK PHOTOGRAPHY
+            <Link to="/" className="group inline-flex items-center gap-3.5">
+              <img
+                src={BRAND_ASSETS.logo}
+                alt={BRAND_ASSETS.logoAlt}
+                width={BRAND_ASSETS.logoWidth}
+                height={BRAND_ASSETS.logoHeight}
+                loading="lazy"
+                className="h-12 w-auto shrink-0 object-contain sm:h-14"
+              />
+              <span>
+                <span className="block font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-[0.2em] text-[#F7F3EB] transition-colors group-hover:text-[#C6A15B]">
+                  UK PHOTOGRAPHY
+                </span>
+                <span className="mt-1 block text-[11px] font-medium tracking-[0.26em] text-[#C6A15B] uppercase">
+                  South Indian Traditions
+                </span>
+              </span>
             </Link>
-            <p className="mt-1.5 text-[11px] font-medium tracking-[0.26em] text-[#C6A15B] uppercase">
-              South Indian Traditions
-            </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b9b1a6]">
               Premium South Indian Traditional Photography &amp; Videography Studio preserving
               weddings, sacred Vedic ceremonies, and timeless family milestones.
@@ -63,6 +73,17 @@ export default function Footer() {
                   className="text-[#F7F3EB] transition-colors duration-200 hover:text-[#C6A15B]"
                 >
                   {STUDIO_CONTACT.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <InstagramIcon size={16} className="mt-0.5 shrink-0 text-[#C6A15B]" aria-hidden="true" />
+                <a
+                  href={STUDIO_CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F7F3EB] transition-colors duration-200 hover:text-[#C6A15B]"
+                >
+                  {STUDIO_CONTACT.instagramHandle}
                 </a>
               </li>
             </ul>

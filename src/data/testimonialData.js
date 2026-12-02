@@ -20,12 +20,35 @@ export const TESTIMONIAL_CATEGORIES = [
 ];
 
 /**
+ * Draft appreciation quotes awaiting final wording confirmation from the named individuals.
+ * No star ratings, event details, or dates are included.
+ */
+export const FEATURED_TESTIMONIALS = [
+  {
+    id: 'quote-shrinandana-i',
+    customerName: 'Shrinandana I',
+    quote:
+      'Thank you for capturing beautiful moments with such care and creativity. Your dedication and attention to detail made the memories even more special.',
+    approved: false,
+    approvalNote: 'Awaiting final wording confirmation',
+  },
+  {
+    id: 'quote-keshava-prasad',
+    customerName: 'Keshava Prasad',
+    quote:
+      'Truly appreciate the effort, patience and creativity behind every frame. Wishing UK Photography continued success in capturing beautiful memories.',
+    approved: false,
+    approvalNote: 'Awaiting final wording confirmation',
+  },
+];
+
+/**
  * Approved customer testimonials (`approved: true` only).
  * Entry shape:
  * {
  *   id: string,
  *   customerName: string,
- *   eventCategory: string,
+ *   eventCategory?: string,
  *   reviewText: string,
  *   reviewDate?: string | null,
  *   approved: true,

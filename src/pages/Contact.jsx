@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import Button from '../components/Button';
+import InstagramIcon from '../components/InstagramIcon';
 import PhotoFrame from '../components/PhotoFrame';
 import Reveal from '../components/Reveal';
 import { STUDIO_CONTACT } from '../data/galleryData';
@@ -23,10 +24,8 @@ const EVENT_TYPE_OPTIONS = [
   'Traditional South Indian Wedding',
   'Engagement',
   'Marriage',
-  'Annaprashana',
   'Brahmopadesha',
   'Baby Shower / Seemantham',
-  'Naming Ceremony',
   'Birthday',
   'Reception',
   'Housewarming',
@@ -285,9 +284,31 @@ export default function Contact() {
                     </dd>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3.5 border-t border-[var(--color-border-light)] pt-5">
+                  <InstagramIcon
+                    size={18}
+                    className="mt-0.5 shrink-0 text-[#651D32]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <dt className="font-semibold text-[#101010]">Instagram</dt>
+                    <dd className="mt-1">
+                      <a
+                        href={STUDIO_CONTACT.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-medium text-[#651D32] underline decoration-[#C6A15B] underline-offset-4 transition-colors hover:text-[#101010]"
+                      >
+                        <span>{STUDIO_CONTACT.instagramHandle}</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    </dd>
+                  </div>
+                </div>
               </dl>
 
-              <p className="mt-6 border-t border-[var(--color-border-light)] pt-4 text-xs leading-relaxed text-[#77716A]">
+              <p className="mt-6 border-t border-[var(--color-border-light)] pt-4 text-xs leading-relaxed text-[#5c5750]">
                 Note: Submitting the enquiry form opens WhatsApp with your event summary so you can
                 review and send it directly—it does not create an automated booking or payment.
               </p>

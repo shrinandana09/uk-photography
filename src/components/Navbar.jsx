@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/galleryData';
+import { BRAND_ASSETS, NAV_LINKS } from '../data/galleryData';
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
@@ -39,15 +39,27 @@ export default function Navbar() {
       <div className="container-studio flex h-20 items-center justify-between gap-3 sm:gap-6">
         <Link
           to="/"
-          className="group flex min-w-0 flex-col leading-none"
+          className="group flex min-w-0 items-center gap-2.5 sm:gap-3.5"
           aria-label="UK Photography — South Indian Traditions Home"
         >
-          <span className="font-[family-name:var(--font-heading)] text-lg font-semibold tracking-[0.16em] text-[#F7F3EB] transition-colors duration-200 group-hover:text-[#C6A15B] sm:text-2xl sm:tracking-[0.22em]">
-            UK PHOTOGRAPHY
-          </span>
-          <span className="mt-1.5 flex items-center gap-2 text-[9px] font-medium tracking-[0.22em] text-[#C6A15B] uppercase sm:text-[10px] sm:tracking-[0.28em]">
-            <span className="inline-block h-[1px] w-3.5 bg-[#C6A15B]/70 sm:w-4" aria-hidden="true" />
-            South Indian Traditions
+          <img
+            src={BRAND_ASSETS.logo}
+            alt=""
+            width={BRAND_ASSETS.logoWidth}
+            height={BRAND_ASSETS.logoHeight}
+            className="h-10 w-auto shrink-0 object-contain sm:h-12"
+          />
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="font-[family-name:var(--font-heading)] text-base font-semibold tracking-[0.14em] text-[#F7F3EB] transition-colors duration-200 group-hover:text-[#C6A15B] sm:text-xl sm:tracking-[0.2em]">
+              UK PHOTOGRAPHY
+            </span>
+            <span className="mt-1 flex items-center gap-1.5 text-[9px] font-medium tracking-[0.2em] text-[#C6A15B] uppercase sm:text-[10px] sm:tracking-[0.26em]">
+              <span
+                className="hidden h-[1px] w-3.5 bg-[#C6A15B]/70 sm:inline-block"
+                aria-hidden="true"
+              />
+              South Indian Traditions
+            </span>
           </span>
         </Link>
 

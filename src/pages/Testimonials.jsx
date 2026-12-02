@@ -4,7 +4,7 @@ import Button from '../components/Button';
 import PhotoFrame from '../components/PhotoFrame';
 import Reveal from '../components/Reveal';
 import {
-  PLACEHOLDER_TESTIMONIALS,
+  FEATURED_TESTIMONIALS,
   TESTIMONIAL_CATEGORIES,
   getApprovedTestimonials,
 } from '../data/testimonialData';
@@ -93,7 +93,7 @@ export default function Testimonials() {
               <p className="body-muted max-w-2xl text-sm">
                 {hasPublishedReviews
                   ? 'Verified reflections shared with permission by families photographed by UK Photography.'
-                  : 'Verified customer reviews will appear here only after receiving direct approval from the families we have photographed.'}
+                  : 'Appreciation notes prepared for review and awaiting final wording approval from the named individuals.'}
               </p>
             </div>
           </Reveal>
@@ -132,9 +132,11 @@ export default function Testimonials() {
                           <h3 className="font-[family-name:var(--font-heading)] text-lg font-semibold text-[#101010]">
                             {item.customerName}
                           </h3>
-                          <p className="text-xs text-[#651D32]">{item.eventCategory}</p>
+                          {item.eventCategory && (
+                            <p className="text-xs text-[#651D32]">{item.eventCategory}</p>
+                          )}
                           {item.reviewDate && (
-                            <p className="text-[11px] text-[#77716A]">{item.reviewDate}</p>
+                            <p className="text-[11px] text-[#5c5750]">{item.reviewDate}</p>
                           )}
                         </div>
                       </div>
@@ -153,37 +155,46 @@ export default function Testimonials() {
               </div>
             )
           ) : (
-            <div className="grid-cards-3">
-              {PLACEHOLDER_TESTIMONIALS.map((item, index) => (
-                <Reveal key={item.id} delay={index * 0.06}>
-                  <article className="flex h-full flex-col justify-between rounded-sm border border-dashed border-[var(--color-border-gold)] bg-[#fbf8f2] p-6">
-                    <div>
-                      <span className="inline-block rounded-sm border border-[#651D32]/30 bg-[#651D32]/10 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#651D32] uppercase">
-                        {item.placeholderLabel}
-                      </span>
-
-                      <p className="mt-4 text-sm leading-relaxed text-[#77716A]">
-                        <span className="font-semibold text-[#101010]">Review: </span>
-                        {item.reviewText}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 flex items-center gap-3.5 border-t border-[var(--color-border-light)] pt-4">
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-[var(--color-border-gold)] bg-[#efe8da] text-[#77716A]">
-                        <User size={18} aria-hidden="true" />
-                      </span>
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                {FEATURED_TESTIMONIALS.map((item, index) => (
+                  <Reveal key={item.id} delay={index * 0.08}>
+                    <article className="flex h-full flex-col justify-between rounded-sm border border-[var(--color-border-gold)] bg-[#fbf8f2] p-6 sm:p-8">
                       <div>
-                        <p className="text-xs font-semibold text-[#101010]">
-                          Customer Name: {item.customerName}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#77716A]">
-                          Event: {item.eventCategory}
+                        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border-light)] pb-4">
+                          <h3 className="font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#101010] sm:text-3xl">
+                            {item.customerName}
+                          </h3>
+                          <MessageSquareQuote
+                            size={24}
+                            className="shrink-0 text-[#C6A15B]"
+                            aria-hidden="true"
+                          />
+                        </div>
+
+                        <p className="mt-5 text-base leading-relaxed text-[#101010]/90">
+                          &ldquo;{item.quote}&rdquo;
                         </p>
                       </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
+
+                      <p className="mt-6 border-t border-[var(--color-border-light)] pt-3 text-[11px] tracking-[0.08em] text-[#5c5750] uppercase">
+                        {item.approvalNote}
+                      </p>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+
+              {selectedCategory !== 'All' && (
+                <div className="rounded-sm border border-dashed border-[var(--color-border-gold)] bg-[#fbf8f2] p-6 text-center">
+                  <p className="font-[family-name:var(--font-heading)] text-xl text-[#101010]">
+                    No category-specific approved reviews for {selectedCategory} yet.
+                  </p>
+                  <p className="body-muted mt-1.5 text-sm">
+                    Category reviews will be displayed here once approved for publication.
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
