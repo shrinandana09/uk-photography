@@ -1,0 +1,8 @@
+# UK Photography — Robots Configuration
+# Phase 12 Configuration Note: Once your production domain is live,
+# uncomment and update the Sitemap URL below with your actual domain.
+
+User-agent: *
+Allow: /
+
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
